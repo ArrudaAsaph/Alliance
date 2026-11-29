@@ -1,0 +1,99 @@
+<svg version="1.1" baseProfile="full" width="338.0" height="743.0" viewBox="0 0 338 743" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events">
+	<desc >#.interface: fill=lightblue
+	#.enumeration: fill=lightgreen
+	#.type: fill=lightgray
+	
+	[Person|-entity: &quot;person&quot;;+id: string;+firstName: string;+lastName: string;+birthday: Date \| null;+createdAt: Date;+user: User;+updatedAt: Date \| null|+validateForCreate(): void;+validateForUpdate(): void;-normalize(): void;-validateFirstName(): void;-validateLastName(): void;-validateBirthday(): void]
+	[Person]  -  [User]
+	[User|-entity: string;+id: string;+username: string;+email: string;+password: string;+createdAt: Date;+lastLogin: Date \| null;+isAdmin: boolean;+person: Person;+updatedAt: Date \| null|+validateForCreate(): void;+validateForUpdate(): void;+validatePasswordChange(): void;+userAdmin(): boolean;-normalize(): void;-validateUsername(): void;-validateEmail(): void;-validatePassword(): void]</desc>
+	<g stroke-width="1.0" text-align="left" font="12pt Helvetica, Arial, sans-serif" font-size="12pt" font-family="Helvetica" font-weight="normal" font-style="normal">
+		<g font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round" stroke="#33322E">
+			<g stroke="transparent" fill="transparent">
+				<rect x="0.0" y="0.0" height="743.0" width="338.0" stroke="none"></rect>
+			</g>
+			<g transform="translate(8, 8)" fill="#33322E">
+				<g transform="translate(20, 20)" fill="#33322E" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal">
+					<path d="M141.0 291.0 L141 311 L141 331 L141.0 331.0 " fill="none"></path>
+					<g data-name="Person">
+						<g fill="#eee8d5" stroke="#33322E" data-name="Person">
+							<rect x="28.0" y="0.0" height="291.0" width="226.0" data-name="Person"></rect>
+							<path d="M28.0 32.0 L254.0 32.0" fill="none" data-name="Person"></path>
+							<path d="M28.0 178.0 L254.0 178.0" fill="none" data-name="Person"></path>
+						</g>
+						<g transform="translate(28, 0)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="Person" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="Person" data-compartment="0">
+								<text x="105.0" y="14.1" stroke="none" text-anchor="middle" data-name="Person" data-compartment="0">Person</text>
+								
+							</g>
+						</g>
+						<g transform="translate(28, 32)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Person" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Person" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="Person" data-compartment="1">-entity: &quot;person&quot;</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Person" data-compartment="1">+id: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Person" data-compartment="1">+firstName: string</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Person" data-compartment="1">+lastName: string</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Person" data-compartment="1">+birthday: Date | null</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="Person" data-compartment="1">+createdAt: Date</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="Person" data-compartment="1">+user: User</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="Person" data-compartment="1">+updatedAt: Date | null</text>
+								
+							</g>
+						</g>
+						<g transform="translate(28, 178)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="Person" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="Person" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="Person" data-compartment="2">+validateForCreate(): void</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="Person" data-compartment="2">+validateForUpdate(): void</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="Person" data-compartment="2">-normalize(): void</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="Person" data-compartment="2">-validateFirstName(): void</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="Person" data-compartment="2">-validateLastName(): void</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="Person" data-compartment="2">-validateBirthday(): void</text>
+								
+							</g>
+						</g>
+					</g>
+					<g data-name="User">
+						<g fill="#eee8d5" stroke="#33322E" data-name="User">
+							<rect x="0.0" y="331.0" height="356.0" width="282.0" data-name="User"></rect>
+							<path d="M0.0 363.0 L282.0 363.0" fill="none" data-name="User"></path>
+							<path d="M0.0 541.0 L282.0 541.0" fill="none" data-name="User"></path>
+						</g>
+						<g transform="translate(0, 331)" font-family="Helvetica" font-size="12pt" font-weight="bold" font-style="normal" data-name="User" data-compartment="0">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="center" data-name="User" data-compartment="0">
+								<text x="133.0" y="14.1" stroke="none" text-anchor="middle" data-name="User" data-compartment="0">User</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 363)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User" data-compartment="1">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="User" data-compartment="1">
+								<text x="0.0" y="14.1" stroke="none" data-name="User" data-compartment="1">-entity: string</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="User" data-compartment="1">+id: string</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="User" data-compartment="1">+username: string</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="User" data-compartment="1">+email: string</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="User" data-compartment="1">+password: string</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="User" data-compartment="1">+createdAt: Date</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="User" data-compartment="1">+lastLogin: Date | null</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="User" data-compartment="1">+isAdmin: boolean</text>
+								<text x="0.0" y="143.7" stroke="none" data-name="User" data-compartment="1">+person: Person</text>
+								<text x="0.0" y="159.9" stroke="none" data-name="User" data-compartment="1">+updatedAt: Date | null</text>
+								
+							</g>
+						</g>
+						<g transform="translate(0, 541)" font-family="Helvetica" font-size="12pt" font-weight="normal" font-style="normal" data-name="User" data-compartment="2">
+							<g transform="translate(8, 8)" fill="#33322E" text-align="left" data-name="User" data-compartment="2">
+								<text x="0.0" y="14.1" stroke="none" data-name="User" data-compartment="2">+validateForCreate(): void</text>
+								<text x="0.0" y="30.3" stroke="none" data-name="User" data-compartment="2">+validateForUpdate(): void</text>
+								<text x="0.0" y="46.5" stroke="none" data-name="User" data-compartment="2">+validatePasswordChange(): void</text>
+								<text x="0.0" y="62.7" stroke="none" data-name="User" data-compartment="2">+userAdmin(): boolean</text>
+								<text x="0.0" y="78.9" stroke="none" data-name="User" data-compartment="2">-normalize(): void</text>
+								<text x="0.0" y="95.1" stroke="none" data-name="User" data-compartment="2">-validateUsername(): void</text>
+								<text x="0.0" y="111.3" stroke="none" data-name="User" data-compartment="2">-validateEmail(): void</text>
+								<text x="0.0" y="127.5" stroke="none" data-name="User" data-compartment="2">-validatePassword(): void</text>
+								
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>
