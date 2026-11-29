@@ -115,6 +115,19 @@ A análise de code smells da API usa SonarJS integrado ao ESLint. Execute `cd ap
 - Para conferir atualizações localmente, execute `cd api && npm outdated`. Para atualizar uma dependência dentro dos limites de versão já definidos, use `npm update nome-do-pacote`, revise `package.json` e `package-lock.json` e rode `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`.
 - Para considerar uma nova versão major, atualize explicitamente o pacote com `npm install nome-do-pacote@latest`, revise mudanças incompatíveis e rode as mesmas verificações antes de aceitar o pull request.
 
+## 🔒 API pública com Caddy, DuckDNS e HTTPS
+
+A API pode ser executada atrás do Caddy com Docker Compose. O Caddy encaminha as requisições para a API na rede interna e gerencia automaticamente o certificado Let's Encrypt e os redirecionamentos HTTP para HTTPS. O domínio `alliance-api.duckdns.org` é atualizado manualmente no painel DuckDNS ou pelo atualizador opcional do Compose.
+
+1. Crie `alliance-api.duckdns.org` na sua conta DuckDNS.
+2. Copie `.env.example` para `.env`, substitua os valores de exemplo e gere segredos diferentes para senha do banco, `PASSWORD_PEPPER`, `SECRET_KEY_JWT` e `SECRET_REFRESH_KEY_JWT`. Proteja o arquivo com `chmod 600 .env`; não o envie ao Git.
+3. No roteador do servidor, encaminhe as portas TCP 80 e 443 (e UDP 443 para HTTP/3) ao host Docker. O firewall do host/provedor também deve permitir essas portas.
+4. Execute `docker compose up -d --build` na raiz do repositório. Confira `docker compose logs -f caddy api` e teste `https://alliance-api.duckdns.org/health`.
+
+Para manter o endereço atualizado quando o IPv4 público mudar, copie o token da sua conta DuckDNS para `DUCKDNS_TOKEN` no `.env` e execute `docker compose --profile duckdns up -d duckdns`. O token não é necessário para emitir o primeiro certificado quando o registro DNS já aponta para o servidor.
+
+O Caddy emite e renova o certificado automaticamente quando o domínio resolve para esse host e a validação ACME consegue alcançá-lo. A validação HTTP-01 do Let's Encrypt exige acesso público à porta 80; a porta 443 também precisa estar liberada para servir HTTPS. O atualizador opcional do DuckDNS consulta o IPv4 detectado a cada cinco minutos. Esta configuração usa `NODE_ENV=development` porque o projeto ainda usa a sincronização automática do TypeORM e não tem migrações iniciais versionadas; prepare migrações antes de usar um banco de produção.
+
 ## 🧹 Padrão de formatação
 
 - Os arquivos TypeScript da API seguem o Prettier, com indentação por tab e largura visual de 4 colunas.
