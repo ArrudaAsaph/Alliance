@@ -40,6 +40,11 @@ jobs:
           name: domain-class-diagram
           path: docs/diagrams/domain-classes.svg
           if-no-files-found: error
+      - name: Detect duplicated code
+        run: npm run duplicate-check
+        
+      - name: Check code formatting
+        run: npm run format:check
 
       - name: Type check
         run: npm run typecheck
