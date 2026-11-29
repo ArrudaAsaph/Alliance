@@ -98,6 +98,12 @@ O Alliance traz um painel de análise simples:
 
 Tudo de forma visual, rápida e fácil de entender.
 
+## 🧩 Diagrama de classes do domínio
+
+O diagrama das classes `User` e `Person` é gerado pela CLI TsUML2 com `cd api && npm run uml:domain`. O pipeline também gera o SVG e o publica como artefato da execução.
+
+![Diagrama UML das classes de domínio](docs/diagrams/domain-classes.svg)
+
 ## 🔐 Dependências e segurança
 
 - O Dependabot verifica semanalmente as dependências npm de `api/` e as GitHub Actions. Ele abre pull requests com atualizações, agrupando versões minor e patch.
