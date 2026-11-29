@@ -57,9 +57,7 @@ export class Validator {
 			return null;
 		}
 
-		const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-		if (!regex.test(email)) {
+		if (!validator.isEmail(email)) {
 			return "E-mail inválido.";
 		}
 		return null;

@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Detect code smells
+        run: npm run code-smell-check
+
       - name: Generate domain class diagram
         run: npm run uml:domain
 
