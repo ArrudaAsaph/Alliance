@@ -3,6 +3,9 @@ import SecurityService from "../services/security.service";
 import { AppError } from "../errors/error";
 import UserService from "../services/user.service";
 const securityService = new SecurityService();
+const INVALID_TOKEN_MESSAGE = "token não encontrado ou inválido";
+const TOKEN_EXPIRED_MESSAGE = "token expirado";
+const TOKEN_INVALID_MESSAGE = "token inválido";
 
 export default class AuthMiddleware {
 	static async authenticate(
@@ -16,7 +19,7 @@ export default class AuthMiddleware {
 			AppError.unauthorized(
 				"user",
 				"authenticate",
-				"token não encontrado ou inválido",
+				INVALID_TOKEN_MESSAGE,
 			);
 		}
 
@@ -27,13 +30,12 @@ export default class AuthMiddleware {
 
 			if (
 				typeof verifiedPayload === "string" ||
-				verifiedPayload === null ||
 				typeof verifiedPayload !== "object"
 			) {
 				AppError.unauthorized(
 					"user",
 					"authenticate",
-					"token não encontrado ou inválido",
+					INVALID_TOKEN_MESSAGE,
 				);
 			}
 
@@ -55,14 +57,22 @@ export default class AuthMiddleware {
 			const jwtError = error as { name?: string } | null;
 
 			if (jwtError?.name === "TokenExpiredError") {
-				AppError.unauthorized("user", "authenticate", "token expirado");
+				AppError.unauthorized(
+					"user",
+					"authenticate",
+					TOKEN_EXPIRED_MESSAGE,
+				);
 			}
 
 			if (
 				jwtError?.name === "JsonWebTokenError" ||
 				jwtError?.name === "NotBeforeError"
 			) {
-				AppError.unauthorized("user", "authenticate", "token inválido");
+				AppError.unauthorized(
+					"user",
+					"authenticate",
+					TOKEN_INVALID_MESSAGE,
+				);
 			}
 
 			next(error);

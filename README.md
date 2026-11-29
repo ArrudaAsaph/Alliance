@@ -104,6 +104,10 @@ O diagrama das classes `User` e `Person` é gerado pela CLI TsUML2 com `cd api &
 
 ![Diagrama UML das classes de domínio](docs/diagrams/domain-classes.svg)
 
+## 🔎 Code smells
+
+A análise de code smells da API usa SonarJS integrado ao ESLint. Execute `cd api && npm run code-smell-check`; o mesmo comando é executado no pipeline. As regras selecionadas verificam strings duplicadas, uso desnecessário de `void`, comparações entre tipos incompatíveis e expressões regulares com risco de backtracking excessivo.
+
 ## 🔐 Dependências e segurança
 
 - O Dependabot verifica semanalmente as dependências npm de `api/` e as GitHub Actions. Ele abre pull requests com atualizações, agrupando versões minor e patch.

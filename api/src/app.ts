@@ -34,7 +34,6 @@ app.use(
 		res: express.Response,
 		_next: express.NextFunction,
 	) => {
-		void _next;
 		if (err instanceof AppError) {
 			console.error(
 				`[AppError] ${err.entity}.${err.action}: ${err.message}`,
