@@ -109,7 +109,7 @@ export class UserService {
 	async delete(user: User, password: string): Promise<void> {
 		const findUser = await this.findById(user.id);
 
-		const isOnlyUser = this.securityService.verify(
+		const isOnlyUser = await this.securityService.verify(
 			password,
 			findUser.password,
 		);
