@@ -121,6 +121,10 @@ A análise de code smells da API usa SonarJS integrado ao ESLint. Execute `cd ap
 - Para formatar o código localmente, execute `cd api && npm run format`.
 - Para verificar a formatação sem alterar arquivos, execute `cd api && npm run format:check`. Essa verificação também roda no pipeline de CI.
 
+## 🧱 Conformidade das camadas da API
+
+A arquitetura da API, as pastas/classes e as dependências permitidas estão descritas em [`docs/architecture/application-layers.md`](docs/architecture/application-layers.md). Para detectar dependências entre camadas que violam essas regras, execute `cd api && npm run architecture:check`; o mesmo comando roda no pipeline de CI e falha quando encontra uma violação.
+
 ---
 
 ## 🚧 Status do Projeto

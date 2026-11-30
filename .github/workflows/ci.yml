@@ -34,6 +34,9 @@ jobs:
       - name: Detect code smells
         run: npm run code-smell-check
 
+      - name: Check application layer dependencies
+        run: npm run architecture:check
+
       - name: Generate domain class diagram
         run: npm run uml:domain
 
